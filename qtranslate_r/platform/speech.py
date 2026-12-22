@@ -1,5 +1,3 @@
-"""Выбор реализации системной озвучки."""
-
 from __future__ import annotations
 
 import sys

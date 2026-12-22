@@ -1,5 +1,3 @@
-"""Выбор реализации воспроизведения аудио."""
-
 from __future__ import annotations
 
 import sys
