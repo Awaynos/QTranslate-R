@@ -1,5 +1,3 @@
-"""Выбор реализации распознавания текста."""
-
 from __future__ import annotations
 
 import sys
