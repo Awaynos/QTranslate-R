@@ -123,12 +123,3 @@ bindsym $mod+Ctrl+q exec qtranslate-remake --quick
 
 - из исходников: `_local/data`;
 - установленная версия: `~/.local/share/QTranslate Remake` (данные), `~/.config/QTranslate Remake` (настройки), `~/.cache/QTranslate Remake` (кеш).
-
-## Тесты
-
-```bash
-QT_QPA_PLATFORM=offscreen _local/.venv/bin/python tools/core_test.py
-QT_QPA_PLATFORM=offscreen _local/.venv/bin/python tools/ocr_test.py
-```
-
-OCR-тест лучше запускать без `offscreen`, чтобы шрифты рисовались корректно. Полный список — в `tools/`.

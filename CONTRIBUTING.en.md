@@ -41,30 +41,6 @@ _local/.venv/bin/python run.py
 
 Linux details: [docs/linux.en.md](docs/linux.en.md).
 
-## Checks
-
-There is no test framework — the `tools/` folder holds small scripts you run manually:
-
-```powershell
-.\.venv\Scripts\python.exe tools\core_test.py        # core logic, no network
-.\.venv\Scripts\python.exe tools\autopair_test.py    # the "Native–Second" auto pair
-.\.venv\Scripts\python.exe tools\providers_test.py   # translators (network required)
-.\.venv\Scripts\python.exe tools\dictionary_test.py  # dictionary
-.\.venv\Scripts\python.exe tools\document_test.py    # documents
-.\.venv\Scripts\python.exe tools\persist_test.py     # settings persistence
-```
-
-Linux:
-
-```bash
-QT_QPA_PLATFORM=offscreen _local/.venv/bin/python tools/core_test.py
-_local/.venv/bin/python tools/ocr_test.py
-```
-
-Run UI tests with `QT_QPA_PLATFORM=offscreen`, and the OCR test without it.
-
-If you add a feature, add a check next to it, in the same style.
-
 ## Code style
 
 - Python 3.11, type annotations, 4-space indentation.

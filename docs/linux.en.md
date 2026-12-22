@@ -123,12 +123,3 @@ bindsym $mod+Ctrl+q exec qtranslate-remake --quick
 
 - from source: `_local/data`;
 - installed version: `~/.local/share/QTranslate Remake` (data), `~/.config/QTranslate Remake` (settings), `~/.cache/QTranslate Remake` (cache).
-
-## Tests
-
-```bash
-QT_QPA_PLATFORM=offscreen _local/.venv/bin/python tools/core_test.py
-QT_QPA_PLATFORM=offscreen _local/.venv/bin/python tools/ocr_test.py
-```
-
-Run the OCR test without `offscreen` so fonts are rendered correctly. The full list is in `tools/`.

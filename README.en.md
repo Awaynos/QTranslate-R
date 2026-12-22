@@ -86,7 +86,7 @@ Subtitles keep their timings, DOCX keeps paragraphs and tables, PDF is returned 
 - **Tray**: minimising sends the window to the tray, a double click brings it back.
 - **Screen text recognition** — `Ctrl+I`: select an area, Windows OCR or Tesseract returns the text, and it is translated right away.
 - **Spell checking** — wavy underlines and suggestions on right click; Windows system dictionaries or Hunspell are used.
-- **Localisation**: Russian, English, German, French, Spanish, Korean, Portuguese (Brazil), Chinese, Japanese, Kazakh, Georgian, Belarusian and Polish; the interface language is chosen in settings.
+- **Localisation**: Russian, Ukrainian, English, German, French, Spanish, Korean, Portuguese (Brazil), Chinese, Japanese, Kazakh, Georgian, Belarusian and Polish; the interface language is chosen in settings.
 
 ### What is remembered
 
@@ -220,13 +220,12 @@ qtranslate_r/
   core/         translation orchestration, history, documents, service setup
   config/       settings and data paths
   platform/     OS integrations: Windows, Linux (X11/Wayland), macOS stubs
-  localization/ interface strings (ru/en/de/fr/es/ko/pt-BR/zh/ja/kk/ka/be/pl)
+  localization/ interface strings (ru/uk/en/de/fr/es/ko/pt-BR/zh/ja/kk/ka/be/pl)
   ui/           PySide6: window, dialogs, themes, icons, indicators
   quick.py      quick translate on Ctrl+Q
   inline.py     replace the selection on Ctrl+1
 languages/      interface language files
 icons/          logo and SVG icon sets
-tools/          checks and screenshot rendering
 VERSION         application version (edit with Notepad)
 run.py          entry point
 ```

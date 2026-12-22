@@ -41,30 +41,6 @@ _local/.venv/bin/python run.py
 
 Linux-подробности: [docs/linux.md](docs/linux.md).
 
-## Проверки
-
-Тестового фреймворка нет — в `tools/` лежат небольшие скрипты, запускаются вручную:
-
-```powershell
-.\.venv\Scripts\python.exe tools\core_test.py        # логика ядра, без сети
-.\.venv\Scripts\python.exe tools\autopair_test.py    # авто-пара «Родной–Второй»
-.\.venv\Scripts\python.exe tools\providers_test.py   # переводчики (нужна сеть)
-.\.venv\Scripts\python.exe tools\dictionary_test.py  # словарь
-.\.venv\Scripts\python.exe tools\document_test.py    # документы
-.\.venv\Scripts\python.exe tools\persist_test.py     # сохранение настроек
-```
-
-Linux:
-
-```bash
-QT_QPA_PLATFORM=offscreen _local/.venv/bin/python tools/core_test.py
-_local/.venv/bin/python tools/ocr_test.py
-```
-
-UI-тесты запускай с `QT_QPA_PLATFORM=offscreen`, OCR-тест — без него.
-
-Добавил функцию — добавь и проверку рядом, в том же стиле.
-
 ## Стиль кода
 
 - Python 3.11, аннотации типов, отступ 4 пробела.
