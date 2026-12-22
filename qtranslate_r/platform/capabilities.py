@@ -1,7 +1,6 @@
-"""Определение доступных системных возможностей."""
-
 from __future__ import annotations
 
+import shutil
 import sys
 
 from .base import Capabilities
@@ -29,6 +28,24 @@ def _linux() -> Capabilities:
     )
 
 
+def _darwin() -> Capabilities:
+    from .macos import audio, hotkey, speech
+    from .macos.spellcheck import available as spell_available
+
+    clipboard = bool(shutil.which("pbpaste") and shutil.which("pbcopy"))
+    automation = bool(shutil.which("osascript"))
+    return Capabilities(
+        global_hotkeys=hotkey.available(),
+        selection_capture=clipboard and automation,
+        replace_selection=automation,
+        screen_capture=bool(shutil.which("screencapture")),
+        system_tts=speech.available(),
+        audio_playback=audio.available(),
+        spellcheck=spell_available(),
+        tray=True,
+    )
+
+
 def capabilities() -> Capabilities:
     if sys.platform == "win32":
         return Capabilities(
@@ -42,5 +59,5 @@ def capabilities() -> Capabilities:
             tray=True,
         )
     if sys.platform == "darwin":
-        return Capabilities()
+        return _darwin()
     return _linux()

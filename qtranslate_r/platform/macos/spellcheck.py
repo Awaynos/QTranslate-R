@@ -60,6 +60,12 @@ _TAGS = {
 }
 
 
+def available() -> bool:
+    if AppKit is not None:
+        return True
+    return _fallback is not None and _fallback.available()
+
+
 def language_tag(code: str) -> str:
     if _fallback is not None:
         return _fallback.language_tag(code)

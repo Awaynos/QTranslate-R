@@ -1,0 +1,4 @@
+# Optional macOS dependencies. The application runs without them.
+pyobjc-framework-Cocoa>=10.0
+pyobjc-framework-Quartz>=10.0
+pyobjc-framework-Vision>=10.0

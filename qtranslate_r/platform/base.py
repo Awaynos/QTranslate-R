@@ -1,5 +1,3 @@
-"""Общие типы платформенного слоя."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -8,8 +6,6 @@ from PySide6.QtCore import QObject, Signal
 
 
 class PlatformUnavailable(Exception):
-    """Системная возможность недоступна в текущем окружении."""
-
     def __init__(self, message: str = "") -> None:
         super().__init__(message)
         self.message = message
@@ -38,8 +34,6 @@ class Capabilities:
 
 
 class NullHotkey(QObject):
-    """Заглушка глобального хоткея для платформ без поддержки."""
-
     activated = Signal()
 
     def __init__(self, *args, **kwargs) -> None:
