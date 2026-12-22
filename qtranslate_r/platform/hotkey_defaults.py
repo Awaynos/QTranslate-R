@@ -1,5 +1,3 @@
-"""Дефолтные глобальные хоткеи для текущей платформы."""
-
 from __future__ import annotations
 
 import sys

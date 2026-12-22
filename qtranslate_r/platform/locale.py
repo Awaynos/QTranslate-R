@@ -1,5 +1,3 @@
-"""Выбор определения языка интерфейса."""
-
 from __future__ import annotations
 
 import sys
