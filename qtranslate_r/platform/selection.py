@@ -1,5 +1,3 @@
-"""Выбор реализации работы с выделением и буфером."""
-
 from __future__ import annotations
 
 import sys
