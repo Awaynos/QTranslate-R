@@ -1,5 +1,3 @@
-"""Коды языков и их названия."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -7,10 +5,9 @@ from dataclasses import dataclass
 from ..localization import has, tr
 
 AUTO = "auto"
-# Цель «автоопределение пары»: направление выбирается по родному и второму языку.
+# направление выбирается по родному и второму языку
 AUTO_PAIR = "auto-pair"
 
-# ISO 639-1 -> название. Эти же коды уходят в сервисы перевода.
 LANGUAGES: dict[str, str] = {
     "af": "Afrikaans",
     "sq": "Albanian",
@@ -144,7 +141,6 @@ def language_name(code: str | None) -> str:
 
 
 def pair_label(native: str, second: str) -> str:
-    """Подпись пункта «Автоопределение (Родной-Второй)» в списке целевых языков."""
     return f"{tr('target.auto_pair')} ({language_name(native)}-{language_name(second)})"
 
 

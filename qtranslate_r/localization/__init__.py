@@ -1,5 +1,3 @@
-"""Локализация интерфейса."""
-
 from __future__ import annotations
 
 import json
@@ -31,7 +29,6 @@ def current_language() -> str:
 
 
 def set_language(code: str) -> str:
-    """Включить язык. Пустой код — определить по системе. Возвращает выбранный код."""
     global _strings, _current
 
     requested = (code or "").strip() or system_language()
