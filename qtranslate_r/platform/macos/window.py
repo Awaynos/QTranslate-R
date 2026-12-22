@@ -1,14 +1,26 @@
-"""Заглушка оконных интеграций."""
-
 from __future__ import annotations
+
+from PySide6.QtGui import QCursor
 
 
 def start_system_move(window) -> bool:
-    return False
+    handle = window.windowHandle()
+    if handle is None:
+        return False
+    try:
+        return bool(handle.startSystemMove())
+    except (AttributeError, RuntimeError):
+        return False
 
 
 def start_system_resize(window, edges) -> bool:
-    return False
+    handle = window.windowHandle()
+    if handle is None:
+        return False
+    try:
+        return bool(handle.startSystemResize(edges))
+    except (AttributeError, RuntimeError):
+        return False
 
 
 def apply_window_icon(window, ico) -> None:
@@ -24,7 +36,8 @@ def native_event(window, event_type, message):
 
 
 def cursor_position() -> tuple[int, int] | None:
-    return None
+    point = QCursor.pos()
+    return (point.x(), point.y())
 
 
 def move_window(title: str, x: int, y: int) -> bool:

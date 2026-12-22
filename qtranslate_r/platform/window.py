@@ -1,5 +1,3 @@
-"""Выбор реализации оконных интеграций."""
-
 from __future__ import annotations
 
 import sys
