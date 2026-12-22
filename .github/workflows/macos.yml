@@ -1,0 +1,101 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyobjc-framework-Cocoa pyobjc-framework-Quartz pyobjc-framework-Vision
+
+      - name: Compile
+        run: python -m compileall -q qtranslate_r
+
+      - name: Smoke test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python - <<'PY'
+          import sys
+
+          sys.path.insert(0, ".")
+
+          from PySide6.QtWidgets import QApplication
+
+          app = QApplication([])
+
+          from qtranslate_r import __version__
+          from qtranslate_r.config import Settings, history_file, settings_file
+          from qtranslate_r.core.history import HistoryStore
+          from qtranslate_r.core.setup import build_registry, configure_registry
+          from qtranslate_r.core.translation import TranslationService
+          from qtranslate_r.domain.language import all_languages
+          from qtranslate_r.localization import available_languages, set_language, tr
+          from qtranslate_r.platform import (
+              audio,
+              capabilities,
+              hotkey,
+              ocr,
+              screen,
+              selection,
+              speech,
+              spellcheck,
+              window,
+          )
+          from qtranslate_r.platform.locale import ui_language
+          from qtranslate_r.platform.macos import audio as macos_audio
+          from qtranslate_r.platform.macos import speech as macos_speech
+          from qtranslate_r.speech import SpeechController
+          from qtranslate_r.ui.main_window import MainWindow
+          from qtranslate_r.ui.theme import apply_theme
+
+          print("version:", __version__)
+          print("languages:", len(available_languages()))
+          print("translation languages:", len(all_languages()))
+          assert set_language("uk") == "uk"
+          assert tr("button.translate")
+          assert "uk" in available_languages()
+
+          print("capabilities:", capabilities())
+          print("say:", macos_speech.available(), "afplay:", macos_audio.available())
+          print("clipboard:", selection.set_clipboard("qtranslate smoke test"))
+          hk = hotkey.create_hotkey("Ctrl+Alt+Q", 1)
+          print("hotkey:", type(hk).__name__, hk.registered)
+          hk.start()
+          hk.stop()
+          print("locale:", ui_language())
+          print("cursor:", window.cursor_position())
+
+          settings = Settings.load(settings_file())
+          apply_theme(app, settings.theme)
+          registry = build_registry()
+          configure_registry(registry, settings)
+          window = MainWindow(
+              app=app,
+              settings=settings,
+              settings_path=settings_file(),
+              registry=registry,
+              translation_service=TranslationService(registry),
+              history_store=HistoryStore(history_file()),
+              speech=SpeechController(settings=settings, registry=registry),
+          )
+          window.show()
+          app.processEvents()
+          print("window:", window.windowTitle())
+          window.close()
+          print("smoke ok")
+          PY
