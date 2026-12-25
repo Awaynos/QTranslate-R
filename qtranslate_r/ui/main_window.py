@@ -526,12 +526,12 @@ class MainWindow(QMainWindow):
         layout.addStretch(1)
         bottom = QHBoxLayout()
         bottom.setSpacing(4)
+        bottom.addStretch(1)
         self._theme_button = self._side_icon_button(
             tr("header.theme"), ("palette", "swatch-book", "sun")
         )
         self._theme_button.clicked.connect(self._show_theme_menu)
         bottom.addWidget(self._theme_button)
-        bottom.addStretch(1)
         settings_button = self._side_icon_button(tr("header.settings"), "settings")
         settings_button.clicked.connect(self._open_settings)
         bottom.addWidget(settings_button)

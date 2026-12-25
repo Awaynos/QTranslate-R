@@ -1,5 +1,3 @@
-"""Перевод документов: TXT, SRT, VTT, DOCX, PDF."""
-
 from __future__ import annotations
 
 import re
@@ -18,7 +16,7 @@ _TEXT_ENCODINGS = ("utf-8-sig", "utf-8", "cp1251")
 
 
 class DocumentCancelled(Exception):
-    """Перевод документа прерван пользователем."""
+    pass
 
 
 def supported_extensions() -> list[str]:
@@ -26,7 +24,6 @@ def supported_extensions() -> list[str]:
 
 
 def output_extension(extension: str) -> str:
-    """PDF отдаём текстом, остальные форматы сохраняют своё расширение."""
     return ".txt" if extension.lower() == ".pdf" else extension
 
 

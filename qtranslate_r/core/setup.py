@@ -1,5 +1,3 @@
-"""Сборка сервисов и применение настроек."""
-
 from __future__ import annotations
 
 from ..config.settings import Settings

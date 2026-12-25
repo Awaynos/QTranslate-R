@@ -1,5 +1,3 @@
-"""История переводов (JSON рядом с приложением)."""
-
 from __future__ import annotations
 
 import json
@@ -32,8 +30,6 @@ class HistoryEntry:
 
 
 class HistoryStore:
-    """Новые записи — в начале списка."""
-
     def __init__(self, path: Path, limit: int = 500) -> None:
         self._path = path
         self._limit = limit

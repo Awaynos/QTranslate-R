@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QThreadPool
+from PySide6.QtCore import QPoint, QThreadPool, Qt
+from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -24,6 +25,7 @@ from ...domain.language import all_languages
 from ...localization import tr
 from ...services.registry import ServiceRegistry
 from ..sizing import lock_button_widths
+from ..theme import active_palette
 from ..workers import DocumentWorker
 
 
@@ -45,7 +47,9 @@ class DocumentDialog(QDialog):
         self._worker: DocumentWorker | None = None
 
         self.setWindowTitle(tr("document.title"))
+        self.setWindowFlag(Qt.WindowType.FramelessWindowHint, True)
         self.resize(560, 380)
+        self._drag_offset: QPoint | None = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
@@ -118,6 +122,28 @@ class DocumentDialog(QDialog):
         layout.addLayout(buttons)
         lock_button_widths(self)
 
+    def mousePressEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._drag_offset = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        if self._drag_offset is not None and event.buttons() & Qt.MouseButton.LeftButton:
+            self.move(event.globalPosition().toPoint() - self._drag_offset)
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        self._drag_offset = None
+        super().mouseReleaseEvent(event)
+
+    def paintEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        painter.setPen(QPen(QColor(active_palette()["border_light"]), 1))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRect(self.rect().adjusted(0, 0, -1, -1))
+        painter.end()
 
     @staticmethod
     def _row(layout: QHBoxLayout) -> QWidget:

@@ -1,5 +1,3 @@
-"""Запуск нескольких переводчиков и сбор результатов."""
-
 from __future__ import annotations
 
 import time
@@ -48,7 +46,6 @@ class TranslationService:
         native: str,
         second: str,
     ) -> list[TranslationResult]:
-        """Перевод между родным и вторым языком: направление выбирает определение."""
         auto_providers = [p for p in providers if p.supports_auto]
         fixed_providers = [p for p in providers if not p.supports_auto]
 
