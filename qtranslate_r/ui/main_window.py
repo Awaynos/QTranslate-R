@@ -1423,7 +1423,7 @@ class MainWindow(QMainWindow):
 
     def _build_theme_menu(self) -> QMenu:
         menu = QMenu(self)
-        for theme in ("metal", "turquoise", "bronze", "light"):
+        for theme in ("metal", "bronze", "light"):
             action = menu.addAction(tr(f"settings.theme.{theme}"))
             action.setCheckable(True)
             action.setChecked(self._settings.theme == theme)

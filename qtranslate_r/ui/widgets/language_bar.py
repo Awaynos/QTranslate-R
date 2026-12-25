@@ -1,5 +1,3 @@
-"""Выбор языков: источник, обмен, цель."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import Signal
@@ -60,7 +58,6 @@ class LanguageBar(QWidget):
         _select(self.target_combo, target)
 
     def set_pair(self, native: str, second: str) -> None:
-        """Родной и второй язык для пункта «Автоопределение (Родной-Второй)»."""
         self._pair_native = native or ""
         self._pair_second = second or ""
         self._rebuild_target()

@@ -1,5 +1,3 @@
-"""Настройки пользователя."""
-
 from __future__ import annotations
 
 import json
@@ -64,7 +62,7 @@ class Settings:
         for key, value in raw.items():
             if key in known:
                 setattr(settings, key, value)
-        if settings.theme == "dark":
+        if settings.theme not in ("metal", "bronze", "light"):
             settings.theme = "metal"
         if not isinstance(settings.hotkeys, dict):
             settings.hotkeys = {}
@@ -77,7 +75,6 @@ class Settings:
         return settings
 
     def apply_system_languages(self, only_missing: bool = False) -> None:
-        """Родной и второй язык — по системе (при первом запуске)."""
         from ..localization import system_language
 
         native = system_language()

@@ -1,5 +1,3 @@
-"""Настройки и пути к данным."""
-
 from .paths import (
     app_icon_file,
     bundle_dir,

@@ -1,10 +1,3 @@
-"""Пути к данным, настройкам и ресурсам приложения.
-
-Собранное приложение хранит данные по правилам ОС: APPDATA в Windows,
-Application Support в macOS, XDG в Linux. При запуске из исходников данные
-остаются в `_local`, чтобы не трогать профиль пользователя.
-"""
-
 from __future__ import annotations
 
 import sys
@@ -18,19 +11,16 @@ def is_frozen() -> bool:
 
 
 def project_root() -> Path:
-    """Папка рядом с программой: для `.exe` — папка exe, иначе корень проекта."""
     if is_frozen():
         return Path(sys.executable).resolve().parent
     return Path(__file__).resolve().parents[2]
 
 
 def bundle_dir() -> Path:
-    """Встроенные ресурсы PyInstaller, либо корень проекта при обычном запуске."""
     return Path(getattr(sys, "_MEIPASS", project_root()))
 
 
 def resource(relative: str) -> Path:
-    """Ресурс: сначала рядом с программой (его можно править), затем встроенный."""
     beside = project_root() / relative
     if beside.exists():
         return beside

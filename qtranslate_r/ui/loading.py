@@ -1,5 +1,3 @@
-"""Индикаторы загрузки с логотипом приложения."""
-
 from __future__ import annotations
 
 import time
@@ -29,8 +27,6 @@ def logo_pixmap(size: int) -> QPixmap:
 
 
 class CursorLoadingIndicator(QWidget):
-    """Значок у курсора: логотип в центре и вращающаяся дуга вокруг."""
-
     def __init__(self, settings, parent: QWidget | None = None) -> None:
         super().__init__(
             None,
@@ -160,8 +156,6 @@ class CursorLoadingIndicator(QWidget):
 
 
 class InlineLoading(QWidget):
-    """Логотип и тонкая полоса — для главного окна, пока идёт перевод."""
-
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         layout = QHBoxLayout(self)

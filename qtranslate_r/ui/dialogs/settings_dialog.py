@@ -26,7 +26,7 @@ from ...platform import capabilities
 from ..provider_icons import add_service_items
 from ..sizing import lock_button_widths
 
-_THEMES = ("metal", "turquoise", "bronze", "light")
+_THEMES = ("metal", "bronze", "light")
 
 
 class HotkeyEdit(QLineEdit):

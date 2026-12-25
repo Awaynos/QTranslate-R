@@ -1,5 +1,3 @@
-"""Иконки из SVG-набора в папке ``icons/``."""
-
 from __future__ import annotations
 
 import struct
@@ -32,7 +30,6 @@ def available() -> bool:
 
 
 def icon(names: str | tuple[str, ...], color: str | None = None) -> QIcon | None:
-    """Первая найденная иконка из списка имён (удобно для разных наборов)."""
     if isinstance(names, str):
         names = (names,)
     path = _find_any(names)
@@ -61,7 +58,6 @@ def icon_size() -> QSize:
 
 
 def ensure_ico() -> Path | None:
-    """Собрать .ico из app.png — нужен Windows для значка окна и панели задач."""
     png = app_icon_file()
     if not png.is_file():
         return None

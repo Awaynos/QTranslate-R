@@ -1,5 +1,3 @@
-"""Запрос и результат перевода."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -14,8 +12,6 @@ class TranslationRequest:
 
 @dataclass
 class TranslationResult:
-    """Ответ одного сервиса."""
-
     provider_id: str
     provider_name: str
     text: str = ""
@@ -31,8 +27,6 @@ class TranslationResult:
 
 @dataclass
 class DictionaryEntry:
-    """Статья словаря: одна часть речи и её определения."""
-
     word: str
     source: str
     language: str
