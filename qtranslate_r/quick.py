@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 
 from .config.settings import Settings
@@ -56,6 +56,8 @@ class QuickTranslateController(QObject):
         self._capture_worker = None
         self._active_worker = None
         self._hotkey = None
+        self._capturing = False
+        self._last_text = ""
         self.start()
 
     def start(self) -> None:
@@ -75,19 +77,34 @@ class QuickTranslateController(QObject):
         self._on_hotkey()
 
     def _on_hotkey(self) -> None:
+        if self._capturing:
+            return
+        reuse = ""
+        if self._popup.isVisible():
+            reuse = self._last_text
+            self._popup._dismiss()
+            QGuiApplication.processEvents()
+        self._capturing = True
         self._loading.show_loading()
+        QTimer.singleShot(50, lambda: self._begin_capture(reuse))
+
+    def _begin_capture(self, reuse: str) -> None:
         worker = _CaptureWorker()
-        worker.signals.done.connect(self._on_captured)
+        worker.signals.done.connect(lambda result, text=reuse: self._on_captured(result, text))
         self._capture_worker = worker
         self._pool.start(worker)
 
-    def _on_captured(self, result) -> None:
+    def _on_captured(self, result, reuse: str = "") -> None:
+        self._capturing = False
         if isinstance(result, str):
             ok = bool(result)
             text = result
         else:
             ok = bool(result)
             text = QGuiApplication.clipboard().text()
+        if not ok and reuse:
+            ok = True
+            text = reuse
         if not ok:
             self._loading.hide_loading()
             self._popup.show_error(tr("popup.select_text"))
@@ -97,6 +114,7 @@ class QuickTranslateController(QObject):
             self._loading.hide_loading()
             self._popup.show_error(tr("popup.no_selection"))
             return
+        self._last_text = text
         self._translate(text)
 
     def _translate(self, text: str) -> None:

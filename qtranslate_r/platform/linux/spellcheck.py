@@ -1,5 +1,3 @@
-"""Проверка орфографии через enchant."""
-
 from __future__ import annotations
 
 import atexit

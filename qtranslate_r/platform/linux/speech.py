@@ -1,5 +1,3 @@
-"""Системная озвучка Linux через speech-dispatcher или espeak-ng."""
-
 from __future__ import annotations
 
 import shutil

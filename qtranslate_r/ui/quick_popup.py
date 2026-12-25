@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QPoint, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QCursor, QGuiApplication, QPixmap
 from PySide6.QtWidgets import (
     QFrame,
@@ -53,6 +53,8 @@ class QuickTranslatePopup(QWidget):
         self._result: TranslationResult | None = None
         self._source_text = ""
         self._language = "en"
+        self._anchor: QPoint | None = None
+        self._dismissed = False
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
@@ -96,7 +98,7 @@ class QuickTranslatePopup(QWidget):
         close_button = QPushButton("\u2715")
         close_button.setObjectName("Copy")
         close_button.setToolTip(tr("popup.close"))
-        close_button.clicked.connect(self.hide)
+        close_button.clicked.connect(self._dismiss)
         header.addWidget(close_button)
         inner.addLayout(header)
 
@@ -142,6 +144,8 @@ class QuickTranslatePopup(QWidget):
     def show_loading(self, source_text: str) -> None:
         self._result = None
         self._source_text = source_text
+        self._dismissed = False
+        self._anchor = None
         self._detected.setText("")
         self._source.setText(_preview(source_text))
         self._body.setObjectName("CardMeta")
@@ -151,6 +155,8 @@ class QuickTranslatePopup(QWidget):
         self._show_near_cursor()
 
     def show_result(self, result: TranslationResult, language: str = "en") -> None:
+        if self._dismissed:
+            return
         self._result = result
         self._language = language
         self._detected.setText(
@@ -165,6 +171,8 @@ class QuickTranslatePopup(QWidget):
         self._show_near_cursor()
 
     def show_error(self, message: str) -> None:
+        if self._dismissed:
+            return
         self._result = None
         self._detected.setText("")
         self._source.setText("")
@@ -191,20 +199,38 @@ class QuickTranslatePopup(QWidget):
     def _show_near_cursor(self) -> None:
         self._fit_body()
         self.adjustSize()
-        pos = _cursor_point()
+        if self._anchor is None:
+            self._anchor = _cursor_point()
+        pos = self._anchor
         screen = QGuiApplication.screenAt(pos) or QGuiApplication.primaryScreen()
         area = screen.availableGeometry()
         x = min(max(pos.x() + 14, area.left()), area.right() - self.width())
         y = min(max(pos.y() + 14, area.top()), area.bottom() - self.height())
+        was_visible = self.isVisible()
         self.move(x, y)
-        self.show()
-        self.raise_()
-        self.activateWindow()
-        QTimer.singleShot(30, lambda: platform_window.move_window("QTranslate Popup", x, y))
+        if not was_visible:
+            self.show()
+            self.raise_()
+            self.activateWindow()
+            QTimer.singleShot(30, lambda: platform_window.move_window("QTranslate Popup", x, y))
+
+    def _dismiss(self) -> None:
+        self._dismissed = True
+        self._anchor = None
+        self.hide()
+
+    def event(self, event) -> bool:
+        if (
+            event.type() == QEvent.Type.WindowDeactivate
+            and self.isVisible()
+            and not self._pinned
+        ):
+            self._dismiss()
+        return super().event(event)
 
     def keyPressEvent(self, event) -> None:  # noqa: N802 — метод Qt
         if event.key() == Qt.Key.Key_Escape:
-            self.hide()
+            self._dismiss()
             return
         super().keyPressEvent(event)
 

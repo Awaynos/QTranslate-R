@@ -1,5 +1,3 @@
-"""Язык интерфейса ОС в Linux."""
-
 from __future__ import annotations
 
 import os

@@ -1,5 +1,3 @@
-"""Воспроизведение аудио в Linux через ffplay, mpv или paplay."""
-
 from __future__ import annotations
 
 import shutil

@@ -1,5 +1,3 @@
-"""Выделение и буфер обмена в Linux."""
-
 from __future__ import annotations
 
 import subprocess

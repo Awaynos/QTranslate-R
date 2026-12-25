@@ -1,5 +1,3 @@
-"""Глобальные хоткеи X11 через XGrabKey."""
-
 from __future__ import annotations
 
 import ctypes

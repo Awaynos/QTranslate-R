@@ -1,5 +1,3 @@
-"""Установка биндов и правил Hyprland для приложения."""
-
 from __future__ import annotations
 
 import os

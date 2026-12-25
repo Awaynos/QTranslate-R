@@ -1,5 +1,3 @@
-"""Захват области экрана в Linux."""
-
 from __future__ import annotations
 
 import re

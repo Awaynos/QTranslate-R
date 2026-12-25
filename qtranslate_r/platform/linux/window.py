@@ -1,5 +1,3 @@
-"""Оконные интеграции Linux."""
-
 from __future__ import annotations
 
 import re

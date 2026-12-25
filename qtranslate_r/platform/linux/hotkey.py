@@ -1,5 +1,3 @@
-"""Глобальные хоткеи Linux: X11 через XGrabKey, Wayland через бинды DE."""
-
 from __future__ import annotations
 
 import ctypes.util
