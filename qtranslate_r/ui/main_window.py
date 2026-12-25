@@ -63,7 +63,7 @@ from .provider_icons import add_service_items
 from .sizing import lock_button_widths
 from .spellcheck import SpellTextEdit
 from .theme import apply_theme, palette
-from .widgets import LanguageBar, ProviderBar, ResultCard
+from .widgets import LanguageBar, ProviderList, ResultCard
 from .workers import DictionaryWorker, OcrWorker, TranslateWorker
 
 _PANEL_BACKWARD = 0
@@ -295,7 +295,12 @@ class MainWindow(QMainWindow):
         root.setSpacing(0)
         root.addWidget(self._build_title_bar())
         root.addWidget(self._build_history_row())
-        root.addWidget(self._build_services_row())
+
+        workspace = QWidget()
+        workspace_layout = QHBoxLayout(workspace)
+        workspace_layout.setContentsMargins(0, 0, 0, 0)
+        workspace_layout.setSpacing(0)
+        workspace_layout.addWidget(self._build_sidebar())
 
         body = QWidget()
         body_layout = QVBoxLayout(body)
@@ -316,7 +321,8 @@ class MainWindow(QMainWindow):
         body_layout.addWidget(splitter, 1)
 
         body_layout.addWidget(self._build_selectors())
-        root.addWidget(body, 1)
+        workspace_layout.addWidget(body, 1)
+        root.addWidget(workspace, 1)
 
         self._status = QStatusBar()
         self.setStatusBar(self._status)
@@ -495,23 +501,25 @@ class MainWindow(QMainWindow):
 
         return row
 
-    def _build_services_row(self) -> QWidget:
-        row = QFrame()
-        row.setObjectName("Bar")
-        layout = QHBoxLayout(row)
-        layout.setContentsMargins(14, 8, 14, 8)
-        layout.setSpacing(10)
+    def _build_sidebar(self) -> QWidget:
+        sidebar = QFrame()
+        sidebar.setObjectName("Sidebar")
+        sidebar.setFixedWidth(224)
+        layout = QVBoxLayout(sidebar)
+        layout.setContentsMargins(10, 10, 10, 10)
+        layout.setSpacing(4)
 
         label = QLabel(tr("section.services"))
-        label.setObjectName("SectionLabel")
+        label.setObjectName("SideSection")
         layout.addWidget(label)
 
-        self._provider_bar = ProviderBar(
+        self._provider_bar = ProviderList(
             translator_choices(self._registry), list(self._settings.enabled_providers)
         )
         self._provider_bar.changed.connect(self._on_providers_changed)
-        layout.addWidget(self._provider_bar, 1)
-        return row
+        layout.addWidget(self._provider_bar)
+        layout.addStretch(1)
+        return sidebar
 
     def _ghost_button(self, text: str, tooltip: str, icon_name: str = "") -> QPushButton:
         button = QPushButton(text)

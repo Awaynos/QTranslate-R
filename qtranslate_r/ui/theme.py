@@ -150,6 +150,17 @@ QLabel#ProviderBadge {
     background: %(accent)s; color: %(accent_text)s; border-radius: 5px;
     font-size: 10px; font-weight: 800;
 }
+QFrame#Sidebar {
+    background: %(surface)s;
+    border: none;
+    border-right: 1px solid %(divider)s;
+}
+QLabel#SideSection { color: %(muted)s; font-size: 10px; font-weight: 700; padding: 10px 8px 4px 8px; }
+QFrame#ProviderRow { background: transparent; border: 0; border-radius: 8px; }
+QFrame#ProviderRow[on="true"] { background: %(surface_alt)s; }
+QLabel#ProviderDot { background: %(accent)s; border-radius: 4px; }
+QLabel#ProviderName { color: %(muted)s; font-size: 12px; font-weight: 500; }
+QFrame#ProviderRow[on="true"] QLabel#ProviderName { color: %(text)s; }
 QLabel#CardTitle { font-weight: 600; font-size: 12px; }
 QLabel#CardMeta { color: %(muted)s; font-size: 11px; }
 QLabel#CardBody { font-size: 14px; }
@@ -341,6 +352,13 @@ def palette(theme: str) -> dict[str, str]:
     return PALETTES.get(theme, PALETTES["metal"])
 
 
+_active_theme = "metal"
+
+
+def active_palette() -> dict[str, str]:
+    return palette(_active_theme)
+
+
 def build_qss(theme: str) -> str:
     return _QSS % palette(theme)
 
@@ -375,5 +393,7 @@ def build_palette(theme: str) -> QPalette:
 
 
 def apply_theme(app: QApplication, theme: str) -> None:
+    global _active_theme
+    _active_theme = theme if theme in PALETTES else "metal"
     app.setStyleSheet(build_qss(theme))
     app.setPalette(build_palette(theme))
