@@ -1,8 +1,6 @@
-"""Диалог настроек с боковым меню разделов."""
-
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -25,14 +23,13 @@ from ...domain.language import all_languages
 from ...hotkeys import ACTIONS, binding, scope
 from ...localization import available_languages, tr
 from ...platform import capabilities
+from ..provider_icons import add_service_items
 from ..sizing import lock_button_widths
 
 _THEMES = ("metal", "turquoise", "bronze", "light")
 
 
 class HotkeyEdit(QLineEdit):
-    """Поле записи комбинации: клик — и нажмите нужные клавиши."""
-
     def __init__(self, sequence: str = "") -> None:
         super().__init__()
         self.setReadOnly(True)
@@ -229,14 +226,14 @@ class SettingsDialog(QDialog):
         page, form = self._page("settings.services_section")
 
         self._tts = QComboBox()
-        for service_id, name in tts_options or []:
-            self._tts.addItem(name, service_id)
+        add_service_items(self._tts, tts_options or [], 16)
+        self._tts.setIconSize(QSize(16, 16))
         self._set(self._tts, settings.tts_provider)
         form.addRow(tr("settings.tts"), self._tts)
 
         self._dictionary = QComboBox()
-        for service_id, name in dictionary_options or []:
-            self._dictionary.addItem(name, service_id)
+        add_service_items(self._dictionary, dictionary_options or [], 16)
+        self._dictionary.setIconSize(QSize(16, 16))
         self._set(self._dictionary, settings.dictionary_provider)
         form.addRow(tr("settings.dictionary"), self._dictionary)
 

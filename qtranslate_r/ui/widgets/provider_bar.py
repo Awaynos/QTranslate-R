@@ -1,11 +1,10 @@
-"""Чипы включения сервисов."""
-
 from __future__ import annotations
 
-from PySide6.QtCore import Signal
+from PySide6.QtCore import QSize, Signal
 from PySide6.QtWidgets import QHBoxLayout, QPushButton, QWidget
 
 from ...localization import tr
+from ..provider_icons import provider_icon
 
 
 class ProviderBar(QWidget):
@@ -27,6 +26,10 @@ class ProviderBar(QWidget):
         for provider_id, name in translators:
             button = QPushButton(name)
             button.setObjectName("Chip")
+            icon = provider_icon(provider_id, 16)
+            if not icon.isNull():
+                button.setIcon(icon)
+                button.setIconSize(QSize(16, 16))
             button.setCheckable(True)
             button.setChecked(provider_id in enabled_ids)
             button.setToolTip(tr("provider.enable_tooltip", name=name))

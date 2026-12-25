@@ -1,5 +1,3 @@
-"""Карточка результата одного сервиса."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QTimer
@@ -17,6 +15,7 @@ from PySide6.QtWidgets import (
 from ...domain.language import AUTO, language_name
 from ...domain.models import TranslationResult
 from ...localization import tr
+from ..provider_icons import provider_pixmap
 
 # Узкая карточка: метаданные скрываем, чтобы не резать кнопку.
 _NARROW_WIDTH = 430
@@ -34,6 +33,19 @@ class ResultCard(QFrame):
 
         header = QHBoxLayout()
         header.setSpacing(8)
+
+        mark = QLabel()
+        mark.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        pixmap = provider_pixmap(result.provider_id, 24)
+        if not pixmap.isNull():
+            mark.setObjectName("ProviderIcon")
+            mark.setFixedSize(24, 24)
+            mark.setPixmap(pixmap)
+        else:
+            mark.setObjectName("ProviderBadge")
+            mark.setFixedSize(22, 22)
+            mark.setText(result.provider_name[:1].upper() if result.provider_name else "?")
+        header.addWidget(mark)
 
         self._title = QLabel(result.provider_name)
         self._title.setObjectName("CardTitle")

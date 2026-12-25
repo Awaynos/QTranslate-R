@@ -1,5 +1,3 @@
-"""Темы оформления: палитры, таблица стилей и палитра Qt."""
-
 from __future__ import annotations
 
 from PySide6.QtGui import QColor, QPalette
@@ -148,6 +146,10 @@ QLabel#PageTitle { font-size: 16px; font-weight: 700; }
 QLabel#AppSubtitle { color: %(muted)s; font-size: 11px; }
 QLabel#SectionLabel { color: %(muted)s; font-size: 10px; font-weight: 600; }
 QLabel#EmptyState { color: %(muted)s; font-size: 13px; }
+QLabel#ProviderBadge {
+    background: %(accent)s; color: %(accent_text)s; border-radius: 5px;
+    font-size: 10px; font-weight: 800;
+}
 QLabel#CardTitle { font-weight: 600; font-size: 12px; }
 QLabel#CardMeta { color: %(muted)s; font-size: 11px; }
 QLabel#CardBody { font-size: 14px; }
@@ -344,7 +346,6 @@ def build_qss(theme: str) -> str:
 
 
 def build_palette(theme: str) -> QPalette:
-    """Палитра Qt из темы — чтобы нигде не проступали системные цвета."""
     colors = palette(theme)
     result = QPalette()
     window = QColor(colors["bg"])

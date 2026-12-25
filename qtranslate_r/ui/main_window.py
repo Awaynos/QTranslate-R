@@ -1,12 +1,10 @@
-"""Главное окно."""
-
 from __future__ import annotations
 
 import os
 import tempfile
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, QEvent, QPoint, QRect, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtCore import QByteArray, QEvent, QPoint, QRect, QSize, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import (
     QCursor,
     QFont,
@@ -61,6 +59,7 @@ from .dictionary_panel import DictionaryPanel
 from .icons import icon_size, icon as load_icon, ensure_ico, set_color as set_icon_color
 from .loading import InlineLoading
 from .ocr_overlay import OcrOverlay
+from .provider_icons import add_service_items
 from .sizing import lock_button_widths
 from .spellcheck import SpellTextEdit
 from .theme import apply_theme, palette
@@ -79,8 +78,6 @@ def _cursor_point() -> QPoint:
 
 
 class _TitleBar(QFrame):
-    """Полоса заголовка безрамочного окна: перетаскивание и двойной клик."""
-
     def __init__(self, window: "MainWindow") -> None:
         super().__init__(window)
         self._window = window
@@ -728,8 +725,8 @@ class MainWindow(QMainWindow):
         label.setObjectName("SectionLabel")
         box.addWidget(label)
         combo = QComboBox()
-        for value, name in options:
-            combo.addItem(name, value)
+        add_service_items(combo, options, 16)
+        combo.setIconSize(QSize(16, 16))
         combo.setMinimumWidth(190)
         box.addWidget(combo)
         layout.addLayout(box)
@@ -899,7 +896,6 @@ class MainWindow(QMainWindow):
         self._refresh_backward()
 
     def _effective_target(self, source_language: str, target: str) -> str:
-        """Для авто-пары выбираем второй или родной язык по определённому источнику."""
         if target != AUTO_PAIR:
             return target
         native = self._settings.native_language
