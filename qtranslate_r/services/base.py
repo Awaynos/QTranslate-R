@@ -1,5 +1,3 @@
-"""Базовые интерфейсы сервисов."""
-
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -24,10 +22,10 @@ class Service(ABC):
     needs_config: bool = False
 
     def configure(self, options: dict) -> None:
-        """Применить настройки сервиса (ключ, адрес и т.п.)."""
+        pass
 
     def validate(self) -> None:
-        """Проверить, что сервис настроен. Бросает ServiceError."""
+        pass
 
 
 class Translator(Service):
@@ -42,23 +40,17 @@ class Translator(Service):
 
 
 class TextToSpeech(Service):
-    """Сервис озвучки текста."""
-
     role = ServiceRole.TTS
 
     def speak(self, text: str, language: str) -> None:
-        """Прочитать текст вслух. Блокирует поток до конца воспроизведения."""
         raise NotImplementedError
 
     def stop(self) -> None:
-        """Прервать текущее воспроизведение, если оно идёт."""
+        pass
 
 
 class Dictionary(Service):
-    """Сервис словаря: определения слова."""
-
     role = ServiceRole.DICTIONARY
 
     def lookup(self, word: str, language: str, target_language: str) -> list[DictionaryEntry]:
-        """Вернуть статьи для слова. Ошибки — через ServiceError."""
         raise NotImplementedError

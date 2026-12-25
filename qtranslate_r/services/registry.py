@@ -1,5 +1,3 @@
-"""Реестр сервисов."""
-
 from __future__ import annotations
 
 from .base import Service, ServiceRole
