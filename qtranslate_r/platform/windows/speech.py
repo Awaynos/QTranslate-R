@@ -1,5 +1,3 @@
-"""Системная озвучка Windows через SAPI (без внешних зависимостей)."""
-
 from __future__ import annotations
 
 import os

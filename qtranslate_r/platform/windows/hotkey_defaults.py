@@ -1,5 +1,3 @@
-"""Глобальные хоткеи Windows по умолчанию."""
-
 from __future__ import annotations
 
 

@@ -117,7 +117,9 @@ def main() -> int:
     window.hotkeysChanged.connect(quick.start)
     app.aboutToQuit.connect(quick.stop)
 
-    inline = InlineReplaceController(settings=settings, service=service)
+    inline = InlineReplaceController(
+        settings=settings, service=service, dismiss=quick.dismiss_popup
+    )
     window.hotkeysChanged.connect(inline.start)
     app.aboutToQuit.connect(inline.stop)
 

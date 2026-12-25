@@ -1,5 +1,3 @@
-"""Идентификация приложения в Windows."""
-
 from __future__ import annotations
 
 import ctypes

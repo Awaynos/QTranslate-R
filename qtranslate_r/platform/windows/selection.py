@@ -1,5 +1,3 @@
-"""Захват выделенного в другом приложении текста."""
-
 from __future__ import annotations
 
 import ctypes
@@ -30,7 +28,6 @@ def _release_modifiers() -> None:
 
 
 def copy_selection() -> bool:
-    """Отправить Ctrl+C и вернуть True, если буфер обмена изменился."""
     if not _IS_WINDOWS:
         return False
 
@@ -53,7 +50,6 @@ def copy_selection() -> bool:
 
 
 def paste_clipboard() -> None:
-    """Отправить Ctrl+V в активное окно (для замены выделенного текста)."""
     if not _IS_WINDOWS:
         return
 
@@ -66,10 +62,10 @@ def paste_clipboard() -> None:
 
 
 def capture_selection() -> str | None:
-    """Windows оставляет текст в буфере обмена для чтения через Qt."""
+    # текст остаётся в буфере обмена, читается через Qt
     return None
 
 
 def set_clipboard(text: str) -> bool:
-    """Windows пишет буфер через Qt на стороне UI."""
+    # буфер пишется через Qt на стороне ui
     return False

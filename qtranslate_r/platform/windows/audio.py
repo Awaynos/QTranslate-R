@@ -1,5 +1,3 @@
-"""Воспроизведение аудио через MCI."""
-
 from __future__ import annotations
 
 import ctypes

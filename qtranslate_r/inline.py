@@ -60,16 +60,19 @@ class InlineReplaceController(QObject):
         *,
         settings: Settings,
         service: TranslationService,
+        dismiss=None,
         parent=None,
     ) -> None:
         super().__init__(parent)
         self._settings = settings
         self._service = service
+        self._dismiss = dismiss
         self._pool = QThreadPool.globalInstance()
         self._token = 0
         self._hotkey = None
         self._workers: list[QRunnable] = []
         self._loading = CursorLoadingIndicator(settings)
+        self._capturing = False
         self.start()
 
     def start(self) -> None:
@@ -91,13 +94,23 @@ class InlineReplaceController(QObject):
         del self._workers[:-4]
 
     def _on_hotkey(self) -> None:
+        if self._capturing:
+            return
+        if self._dismiss is not None:
+            self._dismiss()
+            QGuiApplication.processEvents()
+        self._capturing = True
         self._loading.show_loading()
+        self._begin_capture()
+
+    def _begin_capture(self) -> None:
         worker = _CaptureWorker()
         worker.signals.done.connect(self._on_captured)
         self._track(worker)
         self._pool.start(worker)
 
     def _on_captured(self, result) -> None:
+        self._capturing = False
         if isinstance(result, str):
             ok = bool(result)
             text = result

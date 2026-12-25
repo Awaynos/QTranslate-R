@@ -1,5 +1,3 @@
-"""Захват области экрана."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import QRect

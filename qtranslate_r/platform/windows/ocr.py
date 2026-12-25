@@ -1,5 +1,3 @@
-"""Распознавание текста средствами Windows (Windows.Media.Ocr)."""
-
 from __future__ import annotations
 
 import json

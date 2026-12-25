@@ -1,5 +1,3 @@
-"""Глобальные горячие клавиши через Win32 RegisterHotKey."""
-
 from __future__ import annotations
 
 import ctypes
@@ -81,7 +79,6 @@ class GlobalHotkey:
         self._registered = False
 
     def stop(self) -> None:
-        """Разбудить поток сообщением WM_QUIT и дождаться выхода."""
         if self._thread_id:
             ctypes.windll.user32.PostThreadMessageW(self._thread_id, WM_QUIT, 0, 0)
         self._thread.join(1)

@@ -1,5 +1,3 @@
-"""Проверка орфографии через Windows Spell Checking API."""
-
 from __future__ import annotations
 
 import atexit

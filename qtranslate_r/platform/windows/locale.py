@@ -1,5 +1,3 @@
-"""Определение языка интерфейса Windows."""
-
 from __future__ import annotations
 
 import ctypes

@@ -1,5 +1,3 @@
-"""Win32-интеграция окна: ресайз безрамочного окна и иконка."""
-
 from __future__ import annotations
 
 import ctypes

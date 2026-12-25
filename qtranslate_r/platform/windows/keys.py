@@ -1,5 +1,3 @@
-"""Qt-клавиши в виртуальные коды Windows."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import Qt

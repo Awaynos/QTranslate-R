@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 
 from .config.settings import Settings
@@ -76,6 +76,10 @@ class QuickTranslateController(QObject):
     def trigger(self) -> None:
         self._on_hotkey()
 
+    def dismiss_popup(self) -> None:
+        if self._popup.isVisible():
+            self._popup._dismiss()
+
     def _on_hotkey(self) -> None:
         if self._capturing:
             return
@@ -86,7 +90,7 @@ class QuickTranslateController(QObject):
             QGuiApplication.processEvents()
         self._capturing = True
         self._loading.show_loading()
-        QTimer.singleShot(50, lambda: self._begin_capture(reuse))
+        self._begin_capture(reuse)
 
     def _begin_capture(self, reuse: str) -> None:
         worker = _CaptureWorker()
