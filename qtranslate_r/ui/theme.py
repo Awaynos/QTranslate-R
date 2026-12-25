@@ -299,12 +299,6 @@ QScrollArea > QWidget > QWidget { background: transparent; }
 
 QSplitter { background: transparent; }
 QSplitter::handle { background: transparent; }
-QSplitter::handle:vertical {
-    height: 7px; border: none; border-top: 1px dotted %(divider)s; border-bottom: 1px dotted %(divider)s;
-}
-QSplitter::handle:horizontal {
-    width: 7px; border: none; border-left: 1px dotted %(divider)s; border-right: 1px dotted %(divider)s;
-}
 QSplitter::handle:hover { background: %(surface_alt)s; }
 
 QMenu { background: %(surface)s; border: 1px solid %(border)s; padding: 4px; }

@@ -1,5 +1,3 @@
-"""Озвучка через открытый Google Translate TTS."""
-
 from __future__ import annotations
 
 import os

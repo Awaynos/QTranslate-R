@@ -1,5 +1,3 @@
-"""HTTP-обёртки с общей обработкой ошибок."""
-
 from __future__ import annotations
 
 import requests
@@ -50,7 +48,6 @@ def http_post_form(
     params: dict | None = None,
     timeout: int = DEFAULT_TIMEOUT,
 ) -> requests.Response:
-    """POST с телом формы (application/x-www-form-urlencoded)."""
     try:
         response = requests.post(
             url,
@@ -78,7 +75,6 @@ def http_get_bytes(
     timeout: int = DEFAULT_TIMEOUT,
     headers: dict | None = None,
 ) -> bytes:
-    """GET, возвращающий тело ответа как байты (для аудио и подобного)."""
     request_headers = {"User-Agent": USER_AGENT}
     if headers:
         request_headers.update(headers)

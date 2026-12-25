@@ -6,11 +6,14 @@ from pathlib import Path
 
 from PySide6.QtCore import QByteArray, QEvent, QPoint, QRect, QSize, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import (
+    QColor,
     QCursor,
     QFont,
     QGuiApplication,
     QIcon,
     QKeySequence,
+    QPainter,
+    QPen,
     QPixmap,
     QShortcut,
 )
@@ -26,6 +29,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSplitter,
+    QSplitterHandle,
     QStackedWidget,
     QStatusBar,
     QSystemTrayIcon,
@@ -62,7 +66,7 @@ from .ocr_overlay import OcrOverlay
 from .provider_icons import add_service_items
 from .sizing import lock_button_widths
 from .spellcheck import SpellTextEdit
-from .theme import apply_theme, palette
+from .theme import active_palette, apply_theme, palette
 from .widgets import LanguageBar, ProviderList, ResultCard
 from .workers import DictionaryWorker, OcrWorker, TranslateWorker
 
@@ -75,6 +79,36 @@ def _cursor_point() -> QPoint:
     if position is None:
         return QCursor.pos()
     return QPoint(*position)
+
+
+class _SplitterHandle(QSplitterHandle):
+    def sizeHint(self):  # noqa: N802
+        size = super().sizeHint()
+        if self.splitter().orientation() == Qt.Orientation.Vertical:
+            size.setHeight(7)
+        else:
+            size.setWidth(7)
+        return size
+
+    def paintEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        super().paintEvent(event)
+        painter = QPainter(self)
+        pen = QPen(QColor(active_palette()["border_light"]), 1)
+        pen.setDashPattern([4, 4])
+        painter.setPen(pen)
+        rect = self.rect()
+        if self.splitter().orientation() == Qt.Orientation.Vertical:
+            painter.drawLine(0, 0, rect.width(), 0)
+            painter.drawLine(0, rect.height() - 1, rect.width(), rect.height() - 1)
+        else:
+            painter.drawLine(0, 0, 0, rect.height())
+            painter.drawLine(rect.width() - 1, 0, rect.width() - 1, rect.height())
+        painter.end()
+
+
+class _Splitter(QSplitter):
+    def createHandle(self):  # noqa: N802
+        return _SplitterHandle(self.orientation(), self)
 
 
 class _TitleBar(QFrame):
@@ -307,7 +341,8 @@ class MainWindow(QMainWindow):
         body_layout.setContentsMargins(14, 12, 14, 12)
         body_layout.setSpacing(10)
 
-        splitter = QSplitter(Qt.Orientation.Vertical)
+        splitter = _Splitter(Qt.Orientation.Vertical)
+        splitter.setHandleWidth(7)
         splitter.setChildrenCollapsible(False)
         splitter.addWidget(self._build_input())
         splitter.addWidget(self._build_output())
@@ -593,7 +628,7 @@ class MainWindow(QMainWindow):
     def _build_input(self) -> QWidget:
         container = QWidget()
         layout = QVBoxLayout(container)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(0, 0, 0, 8)
         layout.setSpacing(8)
 
         top = QHBoxLayout()
@@ -650,7 +685,7 @@ class MainWindow(QMainWindow):
     def _build_output(self) -> QWidget:
         container = QWidget()
         layout = QVBoxLayout(container)
-        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setContentsMargins(0, 8, 0, 0)
         layout.setSpacing(8)
 
         label = QLabel(tr("section.results"))

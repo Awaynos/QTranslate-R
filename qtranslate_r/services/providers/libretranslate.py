@@ -1,5 +1,3 @@
-"""LibreTranslate — открытый переводчик, можно поднять свой сервер."""
-
 from __future__ import annotations
 
 from ...domain.errors import ServiceError

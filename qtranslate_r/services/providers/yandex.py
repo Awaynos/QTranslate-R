@@ -1,5 +1,3 @@
-"""Yandex Translate через мобильный эндпоинт (без ключа)."""
-
 from __future__ import annotations
 
 import threading

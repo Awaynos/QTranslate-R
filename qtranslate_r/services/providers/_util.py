@@ -1,5 +1,3 @@
-"""Нарезка длинного текста на части."""
-
 from __future__ import annotations
 
 import re
@@ -8,7 +6,6 @@ _SENTENCE_SPLIT = re.compile(r"(?<=[.!?。！？\n])")
 
 
 def chunk_text(text: str, limit: int) -> list[str]:
-    """Разбить текст на части не длиннее limit, по предложениям (или словам)."""
     if limit <= 0 or len(text) <= limit:
         return [text]
 

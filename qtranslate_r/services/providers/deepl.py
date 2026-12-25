@@ -1,5 +1,3 @@
-"""DeepL: официальный API по ключу или бесплатный веб-эндпоинт."""
-
 from __future__ import annotations
 
 import requests

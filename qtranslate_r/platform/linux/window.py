@@ -40,7 +40,7 @@ def move_window(title: str, x: int, y: int) -> bool:
 
 
 def start_system_move(window) -> bool:
-    """Начать перетаскивание средствами Wayland: move() там игнорируется."""
+    # на wayland move() игнорируется, отдаём перетаскивание композитору
     if not QGuiApplication.platformName().startswith("wayland"):
         return False
     handle = window.windowHandle()
@@ -53,7 +53,6 @@ def start_system_move(window) -> bool:
 
 
 def start_system_resize(window, edges) -> bool:
-    """Начать ресайз средствами композитора."""
     handle = window.windowHandle()
     if handle is None:
         return False

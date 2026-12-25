@@ -1,5 +1,3 @@
-"""Встроенные сервисы."""
-
 from .bing import BingTranslator
 from .csv_dict import CsvDictionary
 from .deepl import DeepLTranslator

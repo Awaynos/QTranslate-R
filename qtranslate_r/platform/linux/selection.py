@@ -122,7 +122,6 @@ def _send_shortcut(key: str) -> bool:
 
 
 def capture_selection() -> str:
-    """Вернуть выделенный текст: PRIMARY, затем Ctrl+C и буфер обмена."""
     text = _primary_text()
     if text:
         return text
@@ -141,15 +140,12 @@ def capture_selection() -> str:
 
 
 def copy_selection() -> bool:
-    """Скопировать выделение в буфер обмена и вернуть True при успехе."""
     return bool(capture_selection())
 
 
 def set_clipboard(text: str) -> bool:
-    """Записать текст в системный буфер обмена."""
     return _set_clipboard(text)
 
 
 def paste_clipboard() -> None:
-    """Отправить Ctrl+V в активное окно."""
     _send_shortcut("v")

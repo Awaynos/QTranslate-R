@@ -1,5 +1,3 @@
-"""Bing Translator через публичный эндпоинт со страницы переводчика."""
-
 from __future__ import annotations
 
 import re

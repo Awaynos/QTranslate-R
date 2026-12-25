@@ -1,5 +1,3 @@
-"""Свой CSV-словарь: глоссарий, аббревиатуры, таблица кодов."""
-
 from __future__ import annotations
 
 import csv

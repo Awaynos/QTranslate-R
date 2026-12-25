@@ -1,5 +1,3 @@
-"""Reverso Context (без ключа)."""
-
 from __future__ import annotations
 
 from ...domain.errors import ServiceError
