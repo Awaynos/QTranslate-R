@@ -43,6 +43,9 @@
   "section.services": "СЭРВІСЫ",
   "section.input": "ЗЫХОДНЫ ТЭКСТ",
   "section.results": "ВЫНІКІ",
+  "section.data": "Дадзеныя",
+  "nav.documents": "Дакументы",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Увядзіце або ўстаўце тэкст…",
   "input.counter": "{count} / {limit}",

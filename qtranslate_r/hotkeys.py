@@ -1,5 +1,3 @@
-"""Действия с назначаемыми клавишами и их разбор."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -55,12 +53,12 @@ def scope(settings, action_id: str) -> str:
 
 
 def combination(sequence: str) -> tuple[int, bool, bool, bool, bool] | None:
-    """Строка вида «Ctrl+Q» -> (Qt-клавиша, ctrl, shift, alt, win)."""
     parsed = QKeySequence(sequence)
     if parsed.isEmpty():
         return None
     combo = parsed[0]
     mods = combo.keyboardModifiers()
+    # (qt-клавиша, ctrl, shift, alt, win)
     return (
         combo.key(),
         bool(mods & Qt.KeyboardModifier.ControlModifier),

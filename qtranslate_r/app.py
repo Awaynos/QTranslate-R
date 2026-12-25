@@ -1,5 +1,3 @@
-"""Точка входа: настройка Qt, сборка слоёв, запуск окна."""
-
 from __future__ import annotations
 
 import sys

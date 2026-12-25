@@ -43,6 +43,9 @@
   "section.services": "ҚЫЗМЕТТЕР",
   "section.input": "БАСТАПҚЫ МӘТІН",
   "section.results": "НӘТИЖЕЛЕР",
+  "section.data": "Деректер",
+  "nav.documents": "Құжаттар",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Мәтінді енгізіңіз немесе қойыңыз…",
   "input.counter": "{count} / {limit}",

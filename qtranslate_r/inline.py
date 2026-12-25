@@ -1,5 +1,3 @@
-"""Замена выделенного текста переводом (по умолчанию Ctrl+1)."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
@@ -28,8 +26,6 @@ class _CaptureSignals(QObject):
 
 
 class _CaptureWorker(QRunnable):
-    """Захватить выделение в фоне."""
-
     def __init__(self) -> None:
         super().__init__()
         self.signals = _CaptureSignals()
@@ -44,8 +40,6 @@ class _CaptureWorker(QRunnable):
 
 
 class _RunWorker(QRunnable):
-    """Выполнить небольшую операцию в фоне (вставка)."""
-
     def __init__(self, action) -> None:
         super().__init__()
         self.signals = _Signals()

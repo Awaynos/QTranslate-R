@@ -1,9 +1,3 @@
-"""QTranslate Remake — настольный переводчик на PySide6.
-
-Версия читается из файла VERSION рядом с программой — его можно править
-обычным блокнотом, без пересборки.
-"""
-
 import sys
 from pathlib import Path
 

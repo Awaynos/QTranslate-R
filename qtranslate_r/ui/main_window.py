@@ -482,23 +482,6 @@ class MainWindow(QMainWindow):
         layout.addWidget(self._usage)
         layout.addStretch(1)
 
-        theme_button = self._ghost_button("\u25d0", tr("header.theme"), ("swatch-book", "sun", "palette"))
-        theme_button.clicked.connect(self._show_theme_menu)
-        self._theme_button = theme_button
-        layout.addWidget(theme_button)
-
-        document_button = self._ghost_button("\U0001f4c4", tr("header.document"), "file-text")
-        document_button.clicked.connect(self._open_document)
-        layout.addWidget(document_button)
-
-        history_button = self._ghost_button("\U0001f551", tr("header.history"), ("history", "rotate-ccw-clock", "clock"))
-        history_button.clicked.connect(self._open_history)
-        layout.addWidget(history_button)
-
-        settings_button = self._ghost_button("\u2699", tr("header.settings"), "settings")
-        settings_button.clicked.connect(self._open_settings)
-        layout.addWidget(settings_button)
-
         return row
 
     def _build_sidebar(self) -> QWidget:
@@ -518,16 +501,65 @@ class MainWindow(QMainWindow):
         )
         self._provider_bar.changed.connect(self._on_providers_changed)
         layout.addWidget(self._provider_bar)
+
+        layout.addSpacing(6)
+        data_label = QLabel(tr("section.data"))
+        data_label.setObjectName("SideSection")
+        layout.addWidget(data_label)
+
+        history_button = self._side_button(
+            tr("hotkey.history"), ("history", "rotate-ccw-clock", "clock"), tr("header.history")
+        )
+        history_button.clicked.connect(self._open_history)
+        layout.addWidget(history_button)
+
+        document_button = self._side_button(
+            tr("nav.documents"), "file-text", tr("header.document")
+        )
+        document_button.clicked.connect(self._open_document)
+        layout.addWidget(document_button)
+
+        ocr_button = self._side_button(tr("nav.ocr"), "scan-text", tr("hotkey.ocr"))
+        ocr_button.clicked.connect(self.trigger_ocr)
+        layout.addWidget(ocr_button)
+
         layout.addStretch(1)
+        bottom = QHBoxLayout()
+        bottom.setSpacing(4)
+        self._theme_button = self._side_icon_button(
+            tr("header.theme"), ("palette", "swatch-book", "sun")
+        )
+        self._theme_button.clicked.connect(self._show_theme_menu)
+        bottom.addWidget(self._theme_button)
+        bottom.addStretch(1)
+        settings_button = self._side_icon_button(tr("header.settings"), "settings")
+        settings_button.clicked.connect(self._open_settings)
+        bottom.addWidget(settings_button)
+        layout.addLayout(bottom)
         return sidebar
 
-    def _ghost_button(self, text: str, tooltip: str, icon_name: str = "") -> QPushButton:
+    def _side_button(self, text: str, icon_names, tooltip: str = "") -> QPushButton:
         button = QPushButton(text)
-        button.setObjectName("Ghost")
+        button.setObjectName("SideLink")
+        if tooltip:
+            button.setToolTip(tooltip)
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        if isinstance(icon_names, str):
+            icon_names = (icon_names,)
+        names = tuple(icon_names)
+        self._icon_buttons.append((button, names))
+        loaded = load_icon(names)
+        if loaded is not None:
+            button.setIcon(loaded)
+            button.setIconSize(icon_size())
+        return button
+
+    def _side_icon_button(self, tooltip: str, icon_names) -> QPushButton:
+        button = QPushButton()
+        button.setObjectName("SideIcon")
         button.setToolTip(tooltip)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
-        button.setFixedWidth(34)
-        self._attach_icon(button, icon_name)
+        self._attach_icon(button, icon_names)
         return button
 
     def _icon_button(self, text: str, tooltip: str, icon_name: str = "") -> QPushButton:

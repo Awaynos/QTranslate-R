@@ -43,6 +43,9 @@
   "section.services": "服务",
   "section.input": "原文",
   "section.results": "结果",
+  "section.data": "数据",
+  "nav.documents": "文档",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "输入或粘贴文本…",
   "input.counter": "{count} / {limit}",

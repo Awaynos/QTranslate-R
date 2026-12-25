@@ -6,6 +6,9 @@
   "section.services": "SERVICES",
   "section.input": "SOURCE TEXT",
   "section.results": "RESULTS",
+  "section.data": "Data",
+  "nav.documents": "Documents",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Type or paste text…",
   "input.counter": "{count} / {limit}",

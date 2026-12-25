@@ -43,6 +43,9 @@
   "section.services": "სერვისები",
   "section.input": "საწყისი ტექსტი",
   "section.results": "შედეგები",
+  "section.data": "მონაცემები",
+  "nav.documents": "დოკუმენტები",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "აკრიფეთ ან ჩასვით ტექსტი…",
   "input.counter": "{count} / {limit}",

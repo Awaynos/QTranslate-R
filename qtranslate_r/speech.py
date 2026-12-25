@@ -1,5 +1,3 @@
-"""Озвучка: запуск выбранного TTS-сервиса в фоне и управление воспроизведением."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
@@ -39,8 +37,6 @@ class _SpeakWorker(QRunnable):
 
 
 class SpeechController(QObject):
-    """Следит, что играет сейчас, и позволяет прервать озвучку."""
-
     playingChanged = Signal(bool)
     errorOccurred = Signal(str)
 

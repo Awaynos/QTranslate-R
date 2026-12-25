@@ -1,5 +1,3 @@
-"""Один экземпляр приложения и команды из командной строки."""
-
 from __future__ import annotations
 
 import os

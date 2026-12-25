@@ -43,6 +43,9 @@
   "section.services": "DIENSTE",
   "section.input": "QUELLTEXT",
   "section.results": "ERGEBNISSE",
+  "section.data": "Daten",
+  "nav.documents": "Dokumente",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Text eingeben oder einfügen…",
   "input.counter": "{count} / {limit}",

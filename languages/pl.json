@@ -43,6 +43,9 @@
   "section.services": "USŁUGI",
   "section.input": "TEKST ŹRÓDŁOWY",
   "section.results": "WYNIKI",
+  "section.data": "Dane",
+  "nav.documents": "Dokumenty",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Wpisz lub wklej tekst…",
   "input.counter": "{count} / {limit}",

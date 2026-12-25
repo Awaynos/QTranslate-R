@@ -34,6 +34,9 @@
   "section.services": "СЕРВИСЫ",
   "section.input": "ИСХОДНЫЙ ТЕКСТ",
   "section.results": "РЕЗУЛЬТАТЫ",
+  "section.data": "Данные",
+  "nav.documents": "Документы",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Введите или вставьте текст…",
   "input.counter": "{count} / {limit}",

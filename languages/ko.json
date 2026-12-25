@@ -43,6 +43,9 @@
   "section.services": "서비스",
   "section.input": "원문",
   "section.results": "결과",
+  "section.data": "데이터",
+  "nav.documents": "문서",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "텍스트를 입력하거나 붙여넣으세요…",
   "input.counter": "{count} / {limit}",

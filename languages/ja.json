@@ -43,6 +43,9 @@
   "section.services": "サービス",
   "section.input": "原文",
   "section.results": "結果",
+  "section.data": "データ",
+  "nav.documents": "ドキュメント",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "テキストを入力または貼り付け…",
   "input.counter": "{count} / {limit}",

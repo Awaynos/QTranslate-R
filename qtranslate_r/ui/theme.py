@@ -161,6 +161,24 @@ QFrame#ProviderRow[on="true"] { background: %(surface_alt)s; }
 QLabel#ProviderDot { background: %(accent)s; border-radius: 4px; }
 QLabel#ProviderName { color: %(muted)s; font-size: 12px; font-weight: 500; }
 QFrame#ProviderRow[on="true"] QLabel#ProviderName { color: %(text)s; }
+QPushButton#SideLink {
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 8px;
+    color: %(muted)s;
+    font-size: 12px;
+    font-weight: 500;
+}
+QPushButton#SideLink:hover { background: %(surface_alt)s; color: %(text)s; }
+QPushButton#SideIcon {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 5px;
+}
+QPushButton#SideIcon:hover { background: %(surface_alt)s; border-color: %(border)s; }
 QLabel#CardTitle { font-weight: 600; font-size: 12px; }
 QLabel#CardMeta { color: %(muted)s; font-size: 11px; }
 QLabel#CardBody { font-size: 14px; }
@@ -170,7 +188,7 @@ QLabel#Counter { color: %(muted)s; font-size: 10px; }
 QLabel#Usage { color: %(muted)s; font-size: 11px; }
 QLabel#PanelTitle { font-weight: 600; font-size: 12px; }
 
-QFrame#Card { background: %(surface)s; border: 1px solid %(border)s; border-radius: 4px; }
+QFrame#Card { background: %(surface)s; border: 1px solid %(border)s; border-radius: 10px; }
 QFrame#Header {
     border: none; border-bottom: 1px solid %(divider)s;
     background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 %(header_top)s, stop:1 %(header_bottom)s);
@@ -283,7 +301,7 @@ QPushButton#Window:hover { background: %(btn_hover_top)s; color: %(text)s; borde
 QPushButton#WindowClose:hover { background: %(danger)s; color: #ffffff; border-color: %(danger)s; }
 
 QPlainTextEdit, QTextEdit {
-    background: %(surface)s; border: 1px solid %(border)s; border-radius: 3px; padding: 7px;
+    background: %(surface)s; border: 1px solid %(border)s; border-radius: 10px; padding: 7px;
     selection-background-color: %(accent)s; selection-color: %(accent_text)s;
 }
 QPlainTextEdit:focus, QTextEdit:focus { border-color: %(focus)s; }

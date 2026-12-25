@@ -43,6 +43,9 @@
   "section.services": "SERVICIOS",
   "section.input": "TEXTO ORIGINAL",
   "section.results": "RESULTADOS",
+  "section.data": "Datos",
+  "nav.documents": "Documentos",
+  "nav.ocr": "OCR",
 
   "input.placeholder": "Escribe o pega el texto…",
   "input.counter": "{count} / {limit}",

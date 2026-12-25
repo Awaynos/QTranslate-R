@@ -1,5 +1,3 @@
-"""Запуск приложения через python -m qtranslate_r."""
-
 from __future__ import annotations
 
 from .app import main

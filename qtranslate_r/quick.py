@@ -1,5 +1,3 @@
-"""Быстрый перевод по глобальному хоткею (Ctrl+Q)."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
@@ -23,8 +21,6 @@ class _CaptureSignals(QObject):
 
 
 class _CaptureWorker(QRunnable):
-    """Захватить выделение, не занимая UI-поток."""
-
     def __init__(self) -> None:
         super().__init__()
         self.signals = _CaptureSignals()
