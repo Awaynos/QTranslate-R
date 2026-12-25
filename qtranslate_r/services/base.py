@@ -30,7 +30,6 @@ class Service(ABC):
 
 class Translator(Service):
     role = ServiceRole.TRANSLATOR
-    # Поддерживает ли сервис source="auto".
     supports_auto: bool = True
     max_characters: int = 0
 

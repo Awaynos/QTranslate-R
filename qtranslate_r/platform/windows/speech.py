@@ -11,7 +11,6 @@ from ...domain.language import language_name
 from ...localization import tr
 from ...services.base import TextToSpeech
 
-# ISO 639-1 -> культура SAPI.
 _CULTURES = {
     "en": "en-US", "ru": "ru-RU", "uk": "uk-UA", "de": "de-DE", "fr": "fr-FR",
     "es": "es-ES", "it": "it-IT", "pt": "pt-BR", "pl": "pl-PL", "nl": "nl-NL",

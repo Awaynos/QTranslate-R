@@ -8,7 +8,6 @@ from ._http import http_post
 
 _ENDPOINT = "https://api.reverso.net/translate/v1/translation"
 
-# ISO 639-1 -> код Reverso.
 _CODES = {
     "en": "eng", "ru": "rus", "uk": "ukr", "de": "deu", "fr": "fra", "es": "spa",
     "it": "ita", "pt": "por", "nl": "nld", "pl": "pol", "tr": "tur", "ar": "ara",

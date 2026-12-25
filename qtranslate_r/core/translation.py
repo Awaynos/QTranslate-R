@@ -56,7 +56,6 @@ class TranslationService:
         detected = next((r.detected_source for r in results.values() if r.detected_source), None)
 
         if detected == native:
-            # Родной язык — переводим на второй.
             results = {}
             for result in self._run_all(providers, text, native, second):
                 result.detected_source = result.detected_source or native

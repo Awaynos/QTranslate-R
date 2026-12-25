@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-_DEFAULT_VERSION = "1.4.0"
+_DEFAULT_VERSION = "1.5.0"
 
 
 def _version_roots() -> list[Path]:
