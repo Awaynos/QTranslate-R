@@ -1,5 +1,3 @@
-"""Выбор области экрана для распознавания текста."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import QPoint, QRect, Qt, Signal

@@ -1,5 +1,3 @@
-"""Базовые каталоги пользователя по правилам ОС."""
-
 from __future__ import annotations
 
 import os

@@ -1,5 +1,3 @@
-"""Платформенные интеграции."""
-
 from __future__ import annotations
 
 from . import app, audio, ocr, screen, selection, speech, spellcheck, window

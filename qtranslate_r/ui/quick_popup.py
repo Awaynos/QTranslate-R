@@ -1,5 +1,3 @@
-"""Всплывающее окно быстрого перевода."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
@@ -39,8 +37,6 @@ def _preview(text: str, limit: int = 140) -> str:
 
 
 class QuickTranslatePopup(QWidget):
-    """Небольшая карточка рядом с курсором: исходный фрагмент и перевод."""
-
     speakRequested = Signal(str, str)
 
     def __init__(self) -> None:

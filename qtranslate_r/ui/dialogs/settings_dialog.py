@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QSize, Qt
-from PySide6.QtGui import QKeySequence
+from PySide6.QtCore import QPoint, QSize, Qt
+from PySide6.QtGui import QColor, QKeySequence, QPainter, QPen
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -25,6 +25,7 @@ from ...localization import available_languages, tr
 from ...platform import capabilities
 from ..provider_icons import add_service_items
 from ..sizing import lock_button_widths
+from ..theme import active_palette
 
 _THEMES = ("metal", "bronze", "light")
 
@@ -84,7 +85,9 @@ class SettingsDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("settings.title"))
+        self.setWindowFlag(Qt.WindowType.FramelessWindowHint, True)
         self.resize(840, 560)
+        self._drag_offset: QPoint | None = None
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
@@ -130,6 +133,28 @@ class SettingsDialog(QDialog):
         self._sections.setCurrentRow(0)
         lock_button_widths(self)
 
+    def mousePressEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._drag_offset = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        if self._drag_offset is not None and event.buttons() & Qt.MouseButton.LeftButton:
+            self.move(event.globalPosition().toPoint() - self._drag_offset)
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        self._drag_offset = None
+        super().mouseReleaseEvent(event)
+
+    def paintEvent(self, event) -> None:  # noqa: N802 — метод Qt
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        painter.setPen(QPen(QColor(active_palette()["border_light"]), 1))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawRect(self.rect().adjusted(0, 0, -1, -1))
+        painter.end()
 
     def _page(self, title: str) -> tuple[QWidget, QFormLayout]:
         page = QWidget()

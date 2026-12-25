@@ -1,5 +1,3 @@
-"""Фоновый перевод, чтобы не морозить интерфейс."""
-
 from __future__ import annotations
 
 import threading
@@ -58,8 +56,6 @@ class TranslateWorker(QRunnable):
 
 
 class DictionaryWorker(QRunnable):
-    """Ищет слово в словаре в фоне."""
-
     def __init__(
         self,
         dictionary: Dictionary,
@@ -92,8 +88,6 @@ class OcrSignals(QObject):
 
 
 class OcrWorker(QRunnable):
-    """Распознавание текста с изображения в фоновом потоке."""
-
     def __init__(self, token: int, image_path, language: str) -> None:
         super().__init__()
         self.signals = OcrSignals()
@@ -133,8 +127,6 @@ class DocumentSignals(QObject):
 
 
 class DocumentWorker(QRunnable):
-    """Переводит документ в фоне, сообщая прогресс и поддерживая отмену."""
-
     def __init__(
         self,
         translator: DocumentTranslator,

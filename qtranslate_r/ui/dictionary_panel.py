@@ -1,5 +1,3 @@
-"""Панель словаря: статьи для слова, полученные от сервиса."""
-
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
